@@ -6,7 +6,7 @@ from embit.script import Script
 TAG=hashlib.sha256(b'BIP0340/challenge').digest()
 CURVE_N=0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 CUTOFF_HEIGHT=962840
-HOSTS=['https://blockstream.info/api','https://mempool.ninja/api']
+HOSTS=['https://btcscan.org/api']
 _local=threading.local()
 def session():
  if not hasattr(_local,'s'): _local.s=requests.Session()

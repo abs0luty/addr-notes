@@ -1,0 +1,28 @@
+name: metrics5
+on:
+  workflow_dispatch:
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests embit
+      - run: mkdir -p pairs pairdetails pairs_pre research/taproot_scan
+      - run: python scripts/fetch.py addresses5.tsv ${{ matrix.shard }} 20 2
+      - uses: actions/upload-artifact@v4
+        if: always
+        with:
+          name: metrics5-${{ matrix.shard }}
+          path: |
+            pairs_pre/
+            pairs/
+            pairdetails/
